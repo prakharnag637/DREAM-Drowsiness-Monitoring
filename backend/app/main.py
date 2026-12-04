@@ -24,6 +24,7 @@ app = FastAPI(title="DREAM Research Prototype API", version="0.3.0")
 default_origins = [
     "https://dream-drowsiness-monitoring.vercel.app",
     "http://localhost:5173",
+    "https://localhost",
     "capacitor://localhost",
     "http://localhost"
 ]
