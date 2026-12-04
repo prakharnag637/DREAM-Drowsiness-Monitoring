@@ -21,15 +21,22 @@ Base.metadata.create_all(bind=engine)
 
 app = FastAPI(title="DREAM Research Prototype API", version="0.3.0")
 
-default_origins = (
-    "https://dream-drowsiness-monitoring.vercel.app,"
-    "http://localhost:5173,http://127.0.0.1:5173"
-)
+default_origins = [
+    "https://dream-drowsiness-monitoring.vercel.app",
+    "http://localhost:5173",
+    "capacitor://localhost",
+    "http://localhost"
+]
+
 origins = [
-    origin.strip()
-    for origin in os.getenv("CORS_ORIGINS", default_origins).split(",")
+    origin.strip().rstrip("/")
+    for origin in os.getenv(
+        "CORS_ORIGINS",
+        ",".join(default_origins)
+    ).split(",")
     if origin.strip()
 ]
+
 app.add_middleware(
     CORSMiddleware,
     allow_origins=origins,
@@ -97,8 +104,8 @@ def health():
     return {
         "ok": True,
         "service": "DREAM Research Prototype API",
-        "camera_available": engine_cv.active,
-        "camera_mode": "browser",
+        "monitoring_active": engine_cv.active,
+        "camera_mode": "browser"
     }
 
 
